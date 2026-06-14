@@ -1,0 +1,574 @@
+/* ========================================================
+   WanderTales — Journal Detail Page Styling
+   ======================================================== */
+
+.wt-journal-detail-page {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.wt-journal-loading,
+.wt-journal-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.wt-journal-loading .spinner-global {
+  margin-bottom: 16px;
+}
+
+/* --- Cover Photo Cover --- */
+.journal-cover-banner {
+  height: 380px;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.journal-cover-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journal-cover-placeholder {
+  height: 180px;
+  width: 100%;
+  background: linear-gradient(135deg, #A25F45 0%, #D48B6A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.15);
+  font-size: 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* --- Main Layout Container --- */
+.journal-main-container {
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .journal-main-container {
+    padding: 24px 16px;
+  }
+}
+
+/* --- Detail Header --- */
+.journal-detail-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--sand);
+  padding-bottom: 24px;
+}
+
+.journal-detail-header__category {
+  margin-bottom: 12px;
+}
+
+.folder-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--terracotta);
+  background-color: var(--terracotta-light);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+}
+
+.folder-link:hover {
+  background-color: var(--terracotta);
+  color: var(--white);
+}
+
+.journal-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.journal-meta-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--terracotta-light);
+  color: var(--terracotta);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.author-name-link:hover {
+  color: var(--terracotta);
+}
+
+.date-posted {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.meta-stats-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.location-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--terracotta);
+  background-color: var(--sand);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.explore-like-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.explore-like-btn:hover {
+  background-color: var(--terracotta-light);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.explore-like-btn.liked {
+  background-color: var(--terracotta-light);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.journal-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag-badge {
+  font-size: 12px;
+  color: var(--muted);
+  background-color: var(--sand);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* Author control buttons */
+.journal-author-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.control-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--slate);
+}
+
+.control-btn:hover {
+  background-color: var(--sand);
+}
+
+.control-btn.edit-btn {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.control-btn.edit-btn:hover {
+  background-color: var(--terracotta-light);
+}
+
+.control-btn.delete-btn {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.control-btn.delete-btn:hover {
+  background-color: var(--error);
+  color: var(--white);
+}
+
+/* --- Content Body --- */
+.journal-content-body {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--slate);
+  margin-bottom: 48px;
+}
+
+.journal-text-paragraph {
+  white-space: pre-wrap;
+}
+
+/* --- Comments System --- */
+.journal-comments-section {
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.new-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-error {
+  background-color: var(--error-bg);
+  color: var(--error);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.new-comment-form textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  background-color: var(--sand);
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.new-comment-form textarea:focus {
+  border-color: var(--terracotta);
+  background-color: var(--white);
+}
+
+.new-comment-form .form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.new-comment-form button {
+  background-color: var(--terracotta);
+  border: none;
+  color: var(--white);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.new-comment-form button:hover {
+  background-color: var(--terracotta-hover);
+}
+
+.new-comment-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Comments List */
+.empty-comments {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  background-color: var(--sand);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+
+.comments-list-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comment-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--sand);
+  border-radius: var(--radius-md);
+  position: relative;
+  align-items: flex-start;
+}
+
+.comment-card__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--terracotta-light);
+  color: var(--terracotta);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.comment-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commenter-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.comment-date {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.comment-content {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.delete-comment-btn {
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+}
+
+.delete-comment-btn:hover {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+
+/* --- Discussion Thread Replies Styling --- */
+.comment-thread-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  padding-bottom: 16px;
+}
+
+.comment-thread-container:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.comment-card.parent-comment {
+  background-color: var(--sand);
+}
+
+.comment-card.reply-comment {
+  background-color: hsla(20, 20%, 94%, 0.5);
+  border-left: 2px solid var(--terracotta-light);
+}
+
+.comment-actions-row {
+  margin-top: 4px;
+}
+
+.comment-action-link {
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--terracotta);
+  cursor: pointer;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+.comment-action-link:hover {
+  color: var(--terracotta-hover);
+  text-decoration: underline;
+}
+
+.comment-replies-nested-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 36px;
+  margin-top: 2px;
+}
+
+.reply-input-form {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 36px;
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reply-input-form textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background-color: var(--sand);
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.reply-input-form textarea:focus {
+  border-color: var(--terracotta);
+  background-color: var(--white);
+}
+
+.reply-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reply-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.cancel-reply-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--slate);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cancel-reply-btn:hover {
+  background-color: var(--sand);
+}
+
+.submit-reply-btn {
+  background-color: var(--terracotta);
+  border: none;
+  color: var(--white);
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-reply-btn:hover {
+  background-color: var(--terracotta-hover);
+}
+
+.submit-reply-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .comment-replies-nested-list {
+    padding-left: 20px;
+  }
+  .reply-input-form {
+    margin-left: 20px;
+  }
+}

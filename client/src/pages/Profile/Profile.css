@@ -1,0 +1,980 @@
+/* ========================================================
+   WanderTales — Profile Page & Modal Styling
+   ======================================================== */
+
+.wt-profile-page {
+  font-family: var(--font-body);
+  color: var(--ink);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* --- Loading & Error States --- */
+.wt-profile-loading,
+.wt-profile-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.wt-profile-loading .spinner-global {
+  margin-bottom: 16px;
+}
+
+.back-home-btn {
+  margin-top: 24px;
+  background-color: var(--terracotta);
+  color: var(--white);
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.back-home-btn:hover {
+  background-color: var(--terracotta-hover);
+}
+
+/* --- Instagram-style Profile Header --- */
+.wt-profile-header {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 48px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 40px;
+}
+
+.wt-profile-header__avatar-container {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  width: 150px;
+}
+
+.wt-profile-header__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: var(--white);
+  font-size: 48px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  border: 4px solid var(--white);
+  outline: 1px solid var(--border);
+}
+
+.wt-profile-header__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wt-profile-header__identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-username {
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.profile-actions-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.profile-action-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--slate);
+}
+
+.profile-action-btn:hover {
+  background-color: var(--sand);
+  border-color: var(--muted);
+}
+
+.follow-profile-btn {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--white);
+}
+
+.follow-profile-btn:hover {
+  background-color: var(--terracotta-hover);
+}
+
+.follow-profile-btn.following {
+  background-color: var(--white);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.follow-profile-btn.following:hover {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.logout-profile-btn:hover {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Stats */
+.wt-profile-header__stats {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+  color: var(--slate);
+  margin: 4px 0;
+}
+
+.stat-item strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Bio Section */
+.wt-profile-header__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-fullname {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.profile-bio-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--slate);
+  white-space: pre-line;
+}
+
+/* Bio Edit Form */
+.bio-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 8px;
+}
+
+.bio-edit-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+  background-color: var(--sand);
+}
+
+.bio-edit-textarea:focus {
+  border-color: var(--terracotta);
+  background-color: var(--white);
+}
+
+.bio-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-bio-btn {
+  background-color: var(--terracotta);
+  border: none;
+  color: var(--white);
+  padding: 6px 16px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 13px;
+}
+
+.save-bio-btn:hover {
+  background-color: var(--terracotta-hover);
+}
+
+/* --- Folders Section --- */
+.wt-profile-folders {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wt-profile-folders__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.folders-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.wt-folder-filter-select {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  color: var(--slate);
+  background-color: var(--sand);
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.wt-folder-filter-select:hover,
+.wt-folder-filter-select:focus {
+  border-color: var(--terracotta);
+  background-color: var(--white);
+  color: var(--terracotta);
+}
+
+.create-folder-trigger-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--terracotta);
+  border: none;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.create-folder-trigger-btn:hover {
+  background-color: var(--terracotta-hover);
+  transform: scale(1.08);
+}
+
+/* Empty State */
+.empty-folders-state {
+  padding: 60px 24px;
+  text-align: center;
+  background-color: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-folders-state .empty-icon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.create-first-folder-btn {
+  background-color: var(--terracotta-light);
+  border: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.create-first-folder-btn:hover {
+  background-color: var(--terracotta);
+  color: var(--white);
+}
+
+/* Folders Grid */
+.folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.folder-card-wrapper {
+  cursor: pointer;
+}
+
+.folder-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.folder-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--terracotta);
+}
+
+.folder-card__icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.folder-card__visibility {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  background-color: var(--sand);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.folder-card__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.folder-card__desc {
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.folder-card__footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.folder-card__footer .owner-badge {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* --- Folder Creation Modal Overlay --- */
+.wt-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(30, 27, 24, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.wt-modal-content {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  position: relative;
+  animation: modalEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wt-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.wt-modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.close-modal-btn:hover {
+  background-color: var(--sand);
+  color: var(--ink);
+}
+
+/* Modal Form Controls */
+.wt-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-error-message {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error);
+  color: var(--error);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  outline: none;
+  background-color: var(--sand);
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--terracotta);
+  background-color: var(--white);
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cancel-form-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--slate);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cancel-form-btn:hover {
+  background-color: var(--sand);
+}
+
+.submit-form-btn {
+  background-color: var(--terracotta);
+  border: none;
+  color: var(--white);
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-form-btn:hover {
+  background-color: var(--terracotta-hover);
+}
+
+.submit-form-btn:disabled,
+.cancel-form-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --- Responsiveness for Profile --- */
+@media (max-width: 768px) {
+  .wt-profile-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+  }
+  
+  .wt-profile-header__identity {
+    justify-content: center;
+  }
+
+  .wt-profile-header__stats {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .bio-edit-form {
+    margin: 8px auto 0 auto;
+  }
+}
+
+/* ========================================================
+   Profile Photo Edit Overlay & Follow/Following Modals
+   ======================================================== */
+
+.wt-profile-header__avatar {
+  position: relative;
+  overflow: hidden;
+}
+
+.wt-profile-header__avatar.editable {
+  cursor: pointer;
+}
+
+.wt-profile-header__avatar .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar-edit-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(30, 27, 24, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  border-radius: 50%;
+}
+
+.wt-profile-header__avatar.editable:hover .avatar-edit-overlay {
+  opacity: 1;
+}
+
+.avatar-edit-overlay .camera-icon {
+  color: var(--white);
+}
+
+.stat-item.clickable {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.stat-item.clickable:hover {
+  color: var(--terracotta);
+}
+
+/* User List Modal Styling */
+.wt-modal-content.list-modal-content {
+  max-width: 400px;
+  padding: 24px;
+}
+
+.modal-search-box {
+  margin-bottom: 16px;
+}
+
+.modal-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  outline: none;
+  background-color: var(--sand);
+  transition: all 0.2s ease;
+}
+
+.modal-search-input:focus {
+  border-color: var(--terracotta);
+  background-color: var(--white);
+}
+
+.modal-users-list {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+/* Scrollbar styles for the users list */
+.modal-users-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-users-list::-webkit-scrollbar-track {
+  background: var(--sand);
+  border-radius: var(--radius-full);
+}
+
+.modal-users-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-full);
+}
+
+.modal-users-list::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.modal-user-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.modal-user-item:last-child {
+  border-bottom: none;
+}
+
+.modal-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+.modal-user-avatar .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.modal-user-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.modal-user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-user-username {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-follow-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.modal-follow-btn:hover {
+  background-color: var(--sand);
+  border-color: var(--muted);
+}
+
+.modal-follow-btn.following {
+  background-color: var(--white);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.modal-follow-btn.following:hover {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.empty-users-state {
+  text-align: center;
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* --- Settings Modal & Icon Buttons --- */
+.profile-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--slate);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-icon-btn:hover {
+  background-color: var(--sand);
+  border-color: var(--muted);
+  color: var(--terracotta);
+  transform: translateY(-1px);
+}
+
+.profile-icon-btn:active {
+  transform: translateY(0);
+}
+
+.settings-modal-content {
+  max-width: 440px;
+  padding: 24px;
+}
+
+.settings-modal-body {
+  margin-top: 12px;
+}
+
+.settings-msg {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.settings-msg.error {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+
+.settings-msg.success {
+  background-color: hsla(145, 63%, 42%, 0.1);
+  border: 1px solid hsl(145, 63%, 42%);
+  color: hsl(145, 63%, 32%);
+}
+
+.settings-save-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.settings-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-action-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--slate);
+  text-align: center;
+}
+
+.settings-action-btn.logout-btn:hover {
+  background-color: var(--sand);
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+.settings-action-btn.delete-trigger-btn {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.settings-action-btn.delete-trigger-btn:hover {
+  background-color: var(--error);
+  color: var(--white);
+}
+
+.delete-confirmation-zone {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.delete-warning-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--error);
+  font-weight: 500;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.confirm-delete-btn {
+  flex: 1;
+  background-color: var(--error);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.confirm-delete-btn:hover {
+  background-color: hsl(0, 75%, 40%);
+}
+
+.cancel-delete-btn {
+  flex: 1;
+  background-color: var(--white);
+  color: var(--slate);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cancel-delete-btn:hover {
+  background-color: var(--sand);
+}

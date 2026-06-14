@@ -1,0 +1,37 @@
+/* ========================================================
+   WanderTales — Layout Wrapper Styling
+   ======================================================== */
+
+.wt-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--sand);
+}
+
+.wt-layout__content {
+  flex: 1;
+  margin-top: 72px; /* Height of the sticky top Header */
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.wt-layout-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--sand);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .wt-layout__content {
+    padding: 24px 16px;
+  }
+}

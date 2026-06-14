@@ -1,0 +1,327 @@
+/* ============================================
+   WanderTales — Auth Pages (Signup / Login)
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --sand:        #F5EFE6;
+  --ink:         #1A1714;
+  --slate:       #3D3530;
+  --terracotta:  #C2704A;
+  --terracotta-hover: #A85C38;
+  --sage:        #7A9E8E;
+  --muted:       #7B736C;
+  --border:      #DDD5CA;
+  --input-bg:    #FBF8F5;
+  --error:       #C0392B;
+  --error-bg:    #FFF0EE;
+  --white:       #FFFFFF;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --shadow-sm:  0 2px 8px rgba(26, 23, 20, 0.07);
+  --shadow-md:  0 6px 24px rgba(26, 23, 20, 0.10);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- Layout ---------- */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: var(--sand);
+}
+
+@media (max-width: 860px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Left decorative panel ---------- */
+.auth-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80")
+    center / cover no-repeat;
+  min-height: 100vh;
+}
+
+@media (max-width: 860px) {
+  .auth-panel {
+    display: none;
+  }
+}
+
+.auth-panel__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(26, 23, 20, 0.72) 0%,
+    rgba(194, 112, 74, 0.45) 100%
+  );
+}
+
+.auth-panel__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 56px 48px;
+  gap: 24px;
+}
+
+.auth-panel__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: 48px;
+  left: 48px;
+}
+
+.logo-compass {
+  font-size: 1.5rem;
+  color: var(--terracotta);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.auth-panel__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.3;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.auth-panel__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* ---------- Right form panel ---------- */
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  background: var(--sand);
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form__header h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.auth-form__header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* ---------- Server-level error ---------- */
+.auth-form__server-error {
+  background: var(--error-bg);
+  border: 1px solid #f5c6c1;
+  border-left: 3px solid var(--error);
+  color: var(--error);
+  font-size: 0.875rem;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Form fields ---------- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 500px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.form-group input::placeholder {
+  color: #B5ADA5;
+}
+
+.form-group input:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(194, 112, 74, 0.12);
+  background: var(--white);
+}
+
+.form-group input.input-error {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 2px;
+}
+
+/* ---------- @ prefix input ---------- */
+.input-with-prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-prefix {
+  position: absolute;
+  left: 12px;
+  font-size: 0.95rem;
+  color: var(--terracotta);
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
+}
+
+.input-with-prefix input {
+  padding-left: 28px;
+}
+
+/* ---------- Submit button ---------- */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  background: var(--terracotta);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--terracotta-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- Spinner ---------- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.35);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Login redirect ---------- */
+.auth-form__switch {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.auth-form__switch a {
+  color: var(--terracotta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-form__switch a:hover {
+  text-decoration: underline;
+}
