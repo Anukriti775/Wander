@@ -39,19 +39,4 @@ WanderTales is a modern full-stack web application designed for travelers to wri
 
 ---
 
-Wander/
-├── client/                 # React Frontend (Vite)
-│   ├── src/
-│   │   ├── components/     # Layout headers, sidebars, modals
-│   │   ├── context/        # Auth global state management
-│   │   ├── pages/          # Feed, Profiles, Auth screens, Folder views
-│   │   └── services/       # Client-side API fetch utilities
-│   ├── vercel.json         # Vercel rewrite configuration
-│   └── vite.config.js      # Dev server configurations & API proxy rules
-│
-└── server/                 # Express Backend
-    ├── config/             # Database connection setups
-    ├── controllers/        # Auth, Folder, Journal, Comment logic
-    ├── models/             # Database Schemas (User, Folder, Journal, Comment)
-    ├── routes/             # REST API endpoint registration
-    └── server.js           # Server application initialization entry point
+
